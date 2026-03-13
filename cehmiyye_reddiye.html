@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cehmiyye'ye Toplu Reddiye</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold2: #e8d08a;
+  --gold3: #8a6f2e;
+  --dark: #06040200;
+  --dark1: #08060300;
+  --dark2: #100d06;
+  --dark3: #1a1409;
+  --dark4: #231c0c;
+  --cream: #f0e6cc;
+  --cream2: #d4c4a0;
+  --dim: #8a7248;
+  --dimmer: #5a4a28;
+  --green-bg: rgba(5,40,15,0.85);
+  --green-brd: rgba(40,140,60,0.5);
+  --green-txt: #90dd90;
+  --red-bg: rgba(40,5,5,0.85);
+  --red-brd: rgba(180,40,40,0.5);
+  --red-txt: #ee9090;
+  --white: #f8f2e4;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #07050200;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 50%, rgba(120,80,20,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(80,50,10,0.04) 0%, transparent 50%);
+  background-color: #07050200;
+  color: var(--cream2);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* Grain texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ========= HERO ========= */
+.hero {
+  text-align: center;
+  padding: 80px 20px 60px;
+  position: relative;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  margin-bottom: 0;
+}
+
+.hero-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 32px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 28px;
+  opacity: 0.85;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(26px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: normal;
+  display: block;
+}
+
+.hero-sub {
+  font-size: 15.5px;
+  color: var(--dim);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.hero-ornament {
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 12px;
+  opacity: 0.45;
+}
+
+/* ========= STICKY NAV ========= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,6,3,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 0;
+}
+
+.nav-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--dimmer);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 14px 18px;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+  position: relative;
+}
+
+.nav-btn:hover { color: var(--gold2); }
+.nav-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ========= SECTIONS ========= */
+.section {
+  padding: 60px 0 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.sec-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  position: relative;
+}
+
+.sec-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 48px;
+  color: var(--gold);
+  opacity: 0.18;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.sec-titles { flex: 1; }
+
+.sec-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold3);
+  margin-bottom: 6px;
+}
+
+.sec-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(18px, 3.5vw, 28px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.sec-desc {
+  font-size: 15.5px;
+  color: var(--dim);
+  margin-top: 8px;
+  line-height: 1.65;
+  max-width: 680px;
+}
+
+/* ========= VERSE ========= */
+.verse {
+  background: rgba(201,168,76,0.04);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding: 22px 28px;
+  margin: 24px 0;
+  text-align: center;
+  position: relative;
+}
+
+.verse-ar {
+  font-family: 'Amiri', serif;
+  font-size: 24px;
+  color: var(--gold2);
+  line-height: 1.9;
+  direction: rtl;
+  margin-bottom: 8px;
+}
+
+.verse-tr {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--cream);
+  margin-bottom: 5px;
+}
+
+.verse-ref {
+  font-size: 13px;
+  color: var(--dimmer);
+  font-style: italic;
+}
+
+/* ========= COMPARE BOXES ========= */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+@media (max-width: 620px) {
+  .compare { grid-template-columns: 1fr; }
+}
+
+.box {
+  border-radius: 2px;
+  padding: 20px 22px 18px;
+  position: relative;
+  border-left: 3px solid;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+.box-selef {
+  background: var(--green-bg);
+  border: 1px solid var(--green-brd);
+  border-left: 3px solid #33aa55;
+}
+
+.box-cehmi {
+  background: var(--red-bg);
+  border: 1px solid var(--red-brd);
+  border-left: 3px solid #cc3333;
+}
+
+.box-lbl {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.box-selef .box-lbl { color: var(--green-txt); }
+.box-cehmi .box-lbl { color: var(--red-txt); }
+
+.box-icon { font-size: 14px; }
+
+.box-body {
+  font-size: 15px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.box-selef .box-body { color: #bde8bd; }
+.box-cehmi .box-body { color: #e8bdbd; }
+
+.box-src {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-style: italic;
+}
+
+/* ========= SCHOLAR CARDS ========= */
+.scholars { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+
+.sc {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.14);
+  padding: 20px 24px;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.sc::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--gold3), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.sc:hover { border-color: rgba(201,168,76,0.3); }
+.sc:hover::before { opacity: 1; }
+
+.sc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sc-name {
+  font-family: 'Cinzel', serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.sc-death {
+  font-size: 13px;
+  color: var(--dimmer);
+  font-style: italic;
+}
+
+.sc-quote {
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--cream2);
+  padding-left: 14px;
+  border-left: 2px solid rgba(201,168,76,0.25);
+  margin-bottom: 8px;
+}
+
+.sc-src {
+  font-size: 12.5px;
+  color: var(--dimmer);
+  font-style: italic;
+}
+
+/* ========= REFUTE BOX ========= */
+.refute {
+  background: linear-gradient(135deg, rgba(20,15,6,0.95), rgba(15,11,4,0.98));
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 26px 30px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.refute::before {
+  content: '⚔  REDDİYE';
+  position: absolute;
+  top: -10px; left: 20px;
+  background: var(--dark2);
+  padding: 0 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.refute p {
+  font-size: 15.5px;
+  line-height: 1.74;
+  color: var(--cream2);
+  margin-bottom: 12px;
+}
+
+.refute p:last-child { margin-bottom: 0; }
+
+.refute strong { color: var(--gold2); font-weight: 600; }
+
+.refute em { color: var(--cream); }
+
+/* ========= WARNING ========= */
+.warn {
+  background: rgba(160,30,30,0.08);
+  border: 1px solid rgba(180,40,40,0.3);
+  padding: 16px 20px;
+  margin: 20px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.warn-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.warn p { font-size: 15px; line-height: 1.65; color: #e4b4b4; }
+
+/* ========= MEGA TABLE ========= */
+.tbl-wrap { overflow-x: auto; margin: 32px 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 580px;
+}
+
+thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.th-topic { background: rgba(201,168,76,0.08); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); border-right: none; width: 22%; }
+.th-selef { background: rgba(5,40,15,0.6); color: var(--green-txt); border: 1px solid rgba(40,140,60,0.25); border-right: none; }
+.th-cehm  { background: rgba(40,5,5,0.6);  color: var(--red-txt);   border: 1px solid rgba(180,40,40,0.25); }
+
+tbody td {
+  padding: 13px 16px;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.td-topic { background: rgba(201,168,76,0.04); border: 1px solid rgba(201,168,76,0.12); border-right: none; color: var(--gold2); font-weight: 600; font-size: 13.5px; }
+.td-selef { background: rgba(5,30,12,0.6);    border: 1px solid rgba(40,140,60,0.15);    border-right: none; color: #b8e0b8; }
+.td-cehm  { background: rgba(30,5,5,0.6);     border: 1px solid rgba(180,40,40,0.15);    color: #e0b8b8; }
+
+tbody tr:hover td { filter: brightness(1.1); }
+
+/* ========= DIVIDER ========= */
+.div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 48px 0;
+}
+
+.div-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+}
+
+.div-star { color: var(--gold); font-size: 12px; opacity: 0.5; }
+
+/* ========= AKIDE BOX ========= */
+.aqida {
+  border: 2px solid rgba(201,168,76,0.5);
+  background: linear-gradient(135deg, var(--dark3), var(--dark4));
+  padding: 32px 36px;
+  margin: 40px 0;
+  text-align: center;
+  position: relative;
+}
+
+.aqida::before {
+  content: '◆';
+  position: absolute;
+  top: -9px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark2);
+  padding: 0 14px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.aqida-ttl {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.aqida-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  text-align: left;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+@media (max-width: 540px) {
+  .aqida-grid { grid-template-columns: 1fr; }
+}
+
+.aqida-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.aqida-item.ok { color: #c8e8c8; }
+.aqida-item.no { color: #e8c8c8; }
+
+.aqida-mark { flex-shrink: 0; font-size: 13px; margin-top: 2px; }
+.ok .aqida-mark { color: #55cc55; }
+.no .aqida-mark { color: #cc5555; }
+
+/* ========= CONCLUSION ========= */
+.conclusion {
+  text-align: center;
+  padding: 56px 32px;
+  border-top: 1px solid rgba(201,168,76,0.2);
+  margin-top: 60px;
+  position: relative;
+}
+
+.conclusion h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 4vw, 32px);
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.conclusion p {
+  font-size: 16px;
+  line-height: 1.82;
+  color: var(--cream2);
+  max-width: 640px;
+  margin: 0 auto 14px;
+}
+
+.big-quote {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(17px, 3vw, 22px);
+  font-style: italic;
+  color: var(--gold2);
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 28px auto 8px;
+  position: relative;
+  padding: 0 20px;
+}
+
+.big-quote-src {
+  font-size: 13px;
+  color: var(--dimmer);
+  font-style: italic;
+}
+
+/* ========= TOC ========= */
+.toc {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.18);
+  padding: 26px 30px;
+  margin: 40px 0;
+}
+
+.toc-ttl {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.toc ol {
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 20px;
+}
+
+@media (max-width: 520px) {
+  .toc ol { grid-template-columns: 1fr; }
+}
+
+.toc li { font-size: 14.5px; }
+
+.toc a {
+  color: var(--dimmer);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.toc a:hover { color: var(--gold); }
+
+/* ========= FADE IN ========= */
+.fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========= FOOTER ========= */
+footer {
+  text-align: center;
+  padding: 36px 0 20px;
+  color: var(--dimmer);
+  font-size: 13.5px;
+  font-style: italic;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero fade">
+  <span class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+  <h1>Cehmiyye'ye <em>Toplu Reddiye</em></h1>
+  <p class="hero-sub">Mekân · Ses ve Harf · İstivâ · Yed · Nüzûl Meselelerinde Selef'in Nasslarına Dayanan Kapsamlı Bir Red</p>
+  <div class="hero-ornament">⸻  ✦  ⸻</div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="scrollTo('intro')">Giriş</button>
+    <button class="nav-btn" onclick="scrollTo('mekan')">I · Mekân</button>
+    <button class="nav-btn" onclick="scrollTo('ses')">II · Ses & Harf</button>
+    <button class="nav-btn" onclick="scrollTo('sifat')">III · Sıfatlar</button>
+    <button class="nav-btn" onclick="scrollTo('ruyet')">IV · Ru'yet</button>
+    <button class="nav-btn" onclick="scrollTo('tablo')">V · Tablo</button>
+    <button class="nav-btn" onclick="scrollTo('ozet')">VI · Özet</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- TOC -->
+<div class="toc fade" id="intro">
+  <div class="toc-ttl">📖 İçindekiler</div>
+  <ol>
+    <li><a href="#intro">Giriş — Cehmiyye'nin Tarihi</a></li>
+    <li><a href="#mekan">I · Allah'ın Mekânı Meselesi</a></li>
+    <li><a href="#ses">II · Harf ve Ses (Savt) Meselesi</a></li>
+    <li><a href="#sifat">III · İstivâ · Yed · Nüzûl</a></li>
+    <li><a href="#ruyet">IV · Allah'ın Görülmesi</a></li>
+    <li><a href="#tablo">V · Genel Karşılaştırma Tablosu</a></li>
+    <li><a href="#ozet">VI · Selef'in Doğru Akidesi</a></li>
+  </ol>
+</div>
+
+<!-- GİRİŞ -->
+<div class="section fade">
+  <div class="sec-header">
+    <div class="sec-num">0</div>
+    <div class="sec-titles">
+      <div class="sec-tag">Giriş</div>
+      <div class="sec-title">Cehmiyye Kimdir?</div>
+      <div class="sec-desc">Cehm bin Safvân (ö. 128 h.) müşrik Semniyye fırkasıyla tartışınca "Allah'ı gördün mü, kokusunu aldın mı, bir mekânı var mı?" sorularına cevap veremedi. Kırk gün şaşkın kaldı; ardından Yunan felsefesinden devşirdiği görüşlerle akideyi tahrif etmeye başladı.</div>
+    </div>
+  </div>
+
+  <div class="compare fade">
+    <div class="box box-cehmi">
+      <div class="box-lbl"><span class="box-icon">✗</span> Cehmiyye'nin Temel İddiaları</div>
+      <div class="box-body">
+        • Kur'ân mahlûktur<br>
+        • Allah Mûsâ'ya konuşmadı<br>
+        • Allah için ses ve harf câiz değil<br>
+        • Allah'ın bilinen mekânı yoktur<br>
+        • Allah Arş'ta değildir, her yerdedir<br>
+        • Allah âhirette görülemez<br>
+        • Yed = kudret, İstivâ = hükmetmek
+      </div>
+    </div>
+    <div class="box box-selef">
+      <div class="box-lbl"><span class="box-icon">✓</span> Selef'in Bu İddialara Cevabı</div>
+      <div class="box-body">
+        • Kur'ân Allah'ın kelâmıdır, mahlûk değil<br>
+        • Allah Mûsâ'ya sesle konuştu<br>
+        • Harf ve ses keyfiyetsiz ispat edilir<br>
+        • Allah'ın mekânı vardır, Arş'ın üstünde<br>
+        • Allah Arş'ın üzerindedir, ilmi her yerde<br>
+        • Mü'minler âhirette Allah'ı görecek<br>
+        • Yed ve İstivâ keyfiyetsiz ispat edilir
+      </div>
+    </div>
+  </div>
+
+  <div class="warn fade">
+    <div class="warn-icon">⚠️</div>
+    <p><strong>İmâm Harb el-Kirmânî (ö. 280 h.):</strong> "Cehmiyye Allah'ın düşmanlarıdır… Allah'ın bilinen bir mekânının olmadığını, Arş ve Kürsî üzerinde bulunmadığını iddia ederler. Bunlar <strong>kâfir zındıklardır</strong>, Allah'ın düşmanlarıdır, onlardan sakının!" — <em>Kitâbu's-Sünne, s. 64</em></p>
+  </div>
+</div>
+
+<div class="div"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+<!-- ══════ BÖLÜM I: MEKÂN ══════ -->
+<div class="section fade" id="mekan">
+  <div class="sec-header">
+    <div class="sec-num">I</div>
+    <div class="sec-titles">
+      <div class="sec-tag">Birinci Mesele</div>
+      <div class="sec-title">Allah'ın Mekânı</div>
+      <div class="sec-desc">Cehmiyye ve onlardan etkilenen Eş'ariyye, Allah'a mekân isnat etmeyi "cisimleşme" sayarak reddeder. Selef ise mekânı inkâr etmeyi bizzat Cehmiyye'nin özelliği olarak saymış ve şiddetle reddetmiştir.</div>
+    </div>
+  </div>
+
+  <div class="verse fade">
+    <div class="verse-ar">ٱلرَّحْمَٰنُ عَلَى ٱلْعَرْشِ ٱسْتَوَىٰ</div>
+    <div class="verse-tr">"Rahmân Arş üzerine istivâ etti."</div>
+    <div class="verse-ref">Tâhâ 20:5 — Kur'ân'da 7 farklı âyette geçmektedir</div>
+  </div>
+
+  <div class="compare fade">
+    <div class="box box-cehmi">
+      <div class="box-lbl"><span class="box-icon">✗</span> Cüveynî / Mâtürîdî Görüşü</div>
+      <div class="box-body">"Allah mekândan münezzehtir. O'na mekân isnat etmek cisimleşmeyi ve dolayısıyla O'nun hadis olmasını gerektirir." O, Arş yaratılmadan önce nasılsa öyledir.</div>
+      <div class="box-src">Cüveynî, el-İrşâd s.67 | Mâtürîdî, Kitâbu't-Tevhîd s.104</div>
+    </div>
+    <div class="box box-selef">
+      <div class="box-lbl"><span class="box-icon">✓</span> Selef'in Tutumu</div>
+      <div class="box-body">"Mekânı olmayan her varlık gerçekte yok demektir. Allah'ın mekânı vardır: Arş'ının üzerindedir. Mekânını reddetmek Cehmiyye'nin özelliğidir." Keyfiyetsiz ve teşbihsiz.</div>
+      <div class="box-src">İbn Abdilberr, et-Temhîd | Harb el-Kirmânî, Kitâbu's-Sünne s.64</div>
+    </div>
+  </div>
+
+  <div class="scholars fade">
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Abdullah bin Mirdas</span>
+        <span class="sc-death">ö. 18 h. — Sahâbe dönemi şairi</span>
+      </div>
+      <div class="sc-quote">"Rabbimizin Arş'ının üzerinde, yüce ve büyük olan Allah'ın <strong>mekânı</strong>."</div>
+      <div class="sc-src">📚 Târîhu't-Taberî, s. 2365</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Mücâhid bin Cebr</span>
+        <span class="sc-death">ö. 104 h. — Tâbiîn, İbn Abbâs'ın talebesi</span>
+      </div>
+      <div class="sc-quote">"Yedi gök ile Arş arasında yetmiş bin perde vardır. Mûsâ Allah ile arasında yalnızca bir perde kalıncaya kadar yaklaştı. Ardından O'nun <strong>mekânını</strong> gördüğünde ve kalemin gıcırtısını işittiğinde: 'Rabbim! Kendini bana göster, sana bakayım' dedi."</div>
+      <div class="sc-src">📚 Kitâbu'l-Esmâ ve's-Sıfât, İmâm Beyhakî, s. 294 — <em>Derecesi: Sahih</em></div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Hammâd bin Zeyd</span>
+        <span class="sc-death">ö. 179 h.</span>
+      </div>
+      <div class="sc-quote">Bişr bin es-Serrî sordu: "Ey Ebâ İsmâîl, 'Allah en alt semaya iner' hadisi — O mekândan mekâna mı hareket eder?" Hammâd sustu; ardından şöyle dedi: <strong>"O kendi mekânındadır; dilediği şekilde kullarına yaklaşır."</strong></div>
+      <div class="sc-src">📚 İbn Teymiyye, Deru Tearuz (2/24-25) — Senedi sahih</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Füdeyl bin Iyâd</span>
+        <span class="sc-death">ö. 187 h. — Sühreverdiyye'nin şeyhi</span>
+      </div>
+      <div class="sc-quote">"Eğer bir Cehmî sana: 'Ben mekânından hareket eden bir Rabbe inanmam' derse, ona şunu söyle: <strong>'Ben dilediğini yapan bir Rabbe inanırım.'</strong>"</div>
+      <div class="sc-src">📚 İmâm Buhârî, Kitâbu Halki Ef'âli'l-İbâd, s. 33 | İbn Battâ, el-İbâne el-Kübrâ (7/204)<br><em>Not: İmâm Buhârî bu rivayeti Cehmiyye'ye karşı delil olarak kullanmıştır.</em></div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İmâm Osman ed-Dârimî</span>
+        <span class="sc-death">ö. 280 h.</span>
+      </div>
+      <div class="sc-quote">"Rabbinin Arş'ının üzerinde, göklerin üzerinde olduğunu bilmeyen kişi, aslında Allah'tan başkasına ibadet ediyor demektir. Onun ibadeti yeryüzündeki bir ilâha yönelmektedir. Yeryüzündeki bir ilâha yönelen ise put tapıcısına benzer. Zira Rahmân Arş'ın üzerindedir; putlar ise yeryüzündedir."</div>
+      <div class="sc-src">📚 Nakdu'l-Merrîsî, s. 218</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İmâm Osman ed-Dârimî</span>
+        <span class="sc-death">ö. 280 h.</span>
+      </div>
+      <div class="sc-quote">"Yaratıcısının mekânını bile bilmeyen Bişr el-Merrîsî, Tevhîd'e nasıl ulaşabilir?!"</div>
+      <div class="sc-src">📚 Nakdü'd-Dârimî ale'l-Merrîsî el-Cehmî, s. 29</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İbn Abdilberr el-Mâlikî</span>
+        <span class="sc-death">ö. 463 h.</span>
+      </div>
+      <div class="sc-quote">"Ehl-i Sünnet ve akıl sahiplerinin tamamı şunu söyledi: Bir varlığın bizim açımızdan mekânının olmaması imkânsızdır. <strong>Mekânı olmayan her şey gerçekte yok demektir.</strong>"</div>
+      <div class="sc-src">📚 et-Temhîd (7/136)</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İbn Cerîr et-Taberî</span>
+        <span class="sc-death">ö. 310 h. — Büyük müfessir</span>
+      </div>
+      <div class="sc-quote">"O, yarattıklarının üzerinde en Yücedir — <strong>O'nun mekânı, yarattıklarının mekânlarından daha yüksektedir.</strong> Zira Yüce Allah kendisini tüm yarattıklarının üzerinde zikretmiş, onları ise kendisinin altında yaratmıştır."</div>
+      <div class="sc-src">📚 Câmiu'l-Beyân, Cüz 4 (Bakara 224-267), s. 545</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İbn Receb el-Hanbelî</span>
+        <span class="sc-death">ö. 795 h.</span>
+      </div>
+      <div class="sc-quote">"Mekân meselesine gelince, bu konuda ihtilaf ve tafsilat vardır. <strong>Sahîhayn'da (Buhârî ve Müslim) Allah için 'mekân' lafzı ispat edilmiştir.</strong>"</div>
+      <div class="sc-src">📚 İbn Receb, Fethu'l-Bârî</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İbn Kuteybe</span>
+        <span class="sc-death">ö. 276 h.</span>
+      </div>
+      <div class="sc-quote">"Allah en yüce mekândadır."</div>
+    </div>
+
+  </div>
+
+  <div class="refute fade">
+    <div class="refute-title"></div>
+    <p><strong>Cüveynî'nin "Mekân = Cisimleşme" argümanına 4 cevap:</strong></p>
+    <p><strong>1.</strong> Bu önerme Yunan felsefesinden devşirilmiştir, nasslardan değil. Selef'in hiçbiri bu kıyasla amel etmemiştir.</p>
+    <p><strong>2.</strong> Allah Arş'ı yarattıktan <em>sonra</em> istivâ etmiştir — "ثُمَّ" (sonra) edatı bunu açıkça ifade eder (A'râf 7:54). Mâtürîdî'nin "ezeldeki hali üzerindedir" demesi bu nassı iptal etmektir.</p>
+    <p><strong>3.</strong> İbn Abdilberr'e göre mekânsız varlık "yok" demektir. Cüveynî'nin iddiası —farkında olmadan— Allah'ın yokluğunu gerektiriyor.</p>
+    <p><strong>4.</strong> İmâm Eş'arî bizzat <em>el-İbâne</em>'sinde istivâyı ispat etmiştir. Cüveynî kendi mezhebinin kurucusuna muhaliftir.</p>
+  </div>
+</div>
+
+<div class="div"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+<!-- ══════ BÖLÜM II: SES & HARF ══════ -->
+<div class="section fade" id="ses">
+  <div class="sec-header">
+    <div class="sec-num">II</div>
+    <div class="sec-titles">
+      <div class="sec-tag">İkinci Mesele</div>
+      <div class="sec-title">Harf ve Ses (Savt)</div>
+      <div class="sec-desc">Cehmiyye ve Eş'ariyye, Allah'ın kelâmının ne ses ne harf olduğunu öne sürer. Selef ise bunu açıkça tekfir sebebi saymıştır.</div>
+    </div>
+  </div>
+
+  <div class="verse fade">
+    <div class="verse-ar">وَكَلَّمَ ٱللَّهُ مُوسَىٰ تَكْلِيمًا</div>
+    <div class="verse-tr">"Allah, Mûsâ ile doğrudan (teklîmen) konuştu."</div>
+    <div class="verse-ref">en-Nisâ 4:164 — Teklîm, Arapça'da sesli ve harfli konuşmayı zorunlu kılar</div>
+  </div>
+
+  <div class="compare fade">
+    <div class="box box-cehmi">
+      <div class="box-lbl"><span class="box-icon">✗</span> Eş'ariyye / Cehmiyye Görüşü</div>
+      <div class="box-body">"Allah'ın kelâmı ne sestir ne harftir — <em>kelâm-ı nefsî</em>dir. Ses ve harf ağız-gırtlak gibi aletlere muhtaçtır; bunlar Allah için imkânsızdır."</div>
+      <div class="box-src">Gazzâlî, el-İktisâd s.112 | İbn Fûrek, Müşkilü'l-Hadis s.351 | Sâbûnî, el-Bidâye s.35</div>
+    </div>
+    <div class="box box-selef">
+      <div class="box-lbl"><span class="box-icon">✓</span> Selef'in Tutumu</div>
+      <div class="box-body">"Kim Allah'ın Mûsâ'ya ses çıkarmaksızın konuştuğunu iddia ederse Cehmî'dir. Allah sesle konuştu — bunu inkâr eden kâfirdir." Ses ve harf keyfiyetsiz ispat edilir.</div>
+      <div class="box-src">Abdülvehhâb el-Verrâk (İmâm Ahmed tasdik etti) — ed-Der' (2/39)</div>
+    </div>
+  </div>
+
+  <div class="scholars fade">
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Abdülvehhâb el-Verrâk + İmâm Ahmed</span>
+        <span class="sc-death">ö. 241 h.</span>
+      </div>
+      <div class="sc-quote">Verrâk: <strong>"Kim Allah'ın Mûsâ'ya ses çıkarmaksızın konuştuğunu iddia ederse, bu kişi Cehmî'dir, Allah'ın ve İslâm'ın düşmanıdır!"</strong><br><br>İmâm Ahmed tebessüm ederek: <strong>"Ne güzel söyledi — Allah ona afiyet versin."</strong></div>
+      <div class="sc-src">📚 ed-Der' (2/39)</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Abdullah bin Ahmed bin Hanbel</span>
+        <span class="sc-death"></span>
+      </div>
+      <div class="sc-quote">"Babama Allah'ın Mûsâ'ya sesle konuşmadığını söyleyen topluluk hakkında sordum. Babam dedi: <strong>'Hayır! O sesle konuştu. Cehmiyye bunu inkâr ediyor; bunlar kâfirlerdir. Kim Allah'ın konuşmadığını iddia ederse kâfirdir.'</strong>"</div>
+      <div class="sc-src">📚 Kitâbu's-Sünne li-Abdillâh bin Ahmed, no. 533-544 | ed-Der' (2/39)</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İbn el-Kâsım</span>
+        <span class="sc-death">— İmâm Mâlik'in talebesi</span>
+      </div>
+      <div class="sc-quote">"Allah'ın Mûsâ bin İmrân'a — O'ndan bizzat, başkası aracılığıyla değil — <strong>Mûsâ'nın işittiği bir sesle konuştuğuna</strong> inanmak farzdır. Kim bunun aksini söylerse veya şüphe ederse küfre girmiştir."</div>
+      <div class="sc-src">📚 Muhtasaru's-Savâik (4/1390)</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Ali el-Medînî</span>
+        <span class="sc-death">— Muhammed bin Osman'ın nakliyle</span>
+      </div>
+      <div class="sc-quote">"Kim Allah'ın Mûsâ'ya hakikaten konuşmadığını iddia ederse — <strong>kelâm ancak harf ve sesle gerçekleşir</strong> — kâfirdir."</div>
+      <div class="sc-src">📚 Suâlâtu İbn Ebî Şeybe li-İbni'l-Medînî, no. 113</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Berbehârî</span>
+        <span class="sc-death">ö. 329 h. — İmâm Ahmed'in talebesi</span>
+      </div>
+      <div class="sc-quote">"Allah'ın, Mûsâ bin İmrân'a Tûr gününde konuştuğuna ve Mûsâ'nın bu kelâmı Allah'tan bizzat — başkası aracılığıyla değil — <strong>kulaklarına ulaşan bir sesle işittiğine</strong> inanmak farzdır. Kim bunun aksini söylerse küfre girmiştir."</div>
+      <div class="sc-src">📚 Şerhu's-Sünne, no. 73</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">Âcurrî</span>
+        <span class="sc-death">ö. 360 h.</span>
+      </div>
+      <div class="sc-quote">Bir Cehmî "Allah ağaçta kelâm yarattı" derse: <strong>"Bu küfürdür! Mahlûk bir varlığın Rubûbiyet iddia ettiğini ileri sürüyor."</strong> Bu kişi tövbeye davet edilmeli; tövbe etmezse imam onu idam ettirir. Onunla konuşulmaz, selâm verilmez, arkasında namaz kılınmaz.</div>
+      <div class="sc-src">📚 eş-Şerîa, no. 789</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İbn Battâ el-Hanbelî</span>
+        <span class="sc-death">ö. 387 h.</span>
+      </div>
+      <div class="sc-quote">"Kim Allah'ın Mûsâ'ya kulakların işiteceği ve kalplerin kavrayacağı, <strong>aralarında ne vasıta ne tercüman ne elçi bulunan bir kelâm ve sesle konuştuğunu inkâr ederse</strong>, Azîm olan Allah'a karşı küfre girmiş ve Kur'ân'ı reddetmiş olur."</div>
+      <div class="sc-src">📚 el-İbâne el-Kübrâ (2543)</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head">
+        <span class="sc-name">İmâm Buhârî</span>
+        <span class="sc-death">ö. 256 h.</span>
+      </div>
+      <div class="sc-quote">"'Allah, uzaktakinin de yakındakinin de işiteceği bir sesle nidâ eder' — bu Allah'tan başkası için geçerli değildir. Bunda <strong>Allah'ın sesinin yaratılmışların seslerine benzemediğine dair delil vardır</strong>. Zira Allah'ın sesi uzaktan da yakından da işitilir. Melekler O'nun sesiyle bayılırken, melekler birbirlerine nidâ ettiklerinde bayılmazlar."</div>
+      <div class="sc-src">📚 Kitâbu Halki Ef'âli'l-İbâd, s. 245-246</div>
+    </div>
+
+  </div>
+
+  <div class="refute fade">
+    <p><strong>Gazzâlî'nin "Ses alete muhtaçtır" argümanına cevap:</strong></p>
+    <p>Görmek de göze muhtaçtır, işitmek de kulağa — peki Allah'ın görmesini ve işitmesini de aynı kıyasla reddedecek misiniz? Bu mantık bütün sıfatları imha eder.</p>
+    <p>Kural şudur: <strong>Yaratılmışların sıfatları için geçerli kısıtlamalar Allah'ın sıfatları için geçerli değildir.</strong> Allah'ın sesi yaratılmışların sesine benzemez — tıpkı O'nun görme ve işitmesinin benzemediği gibi.</p>
+    <p>"Kelâm-ı Nefsî" kavramı ne Kur'ân'da ne hadiste ne Sahâbe'de geçer. Bu kavram <em>Mu'tezile'den devşirilip içerik değiştirilerek Eş'ariyye'ye aktarılmıştır.</em></p>
+  </div>
+
+  <div class="warn fade">
+    <div class="warn-icon">⚠️</div>
+    <p>İbn Âşûr (Eş'arî): <em>"Allah'ın ağaçta bir kelâm yaratmış olması câizdir."</em> — Âcurrî'nin yukarıdaki cevabıyla karşılaştırın: "<strong>Bunu söyleyen mülhiddir!</strong>" Eş'arî âlimlerin bazıları, Selef'in tekfir ettiği şeyleri câiz saymaktadır.</p>
+  </div>
+</div>
+
+<div class="div"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+<!-- ══════ BÖLÜM III: SIFATLAR ══════ -->
+<div class="section fade" id="sifat">
+  <div class="sec-header">
+    <div class="sec-num">III</div>
+    <div class="sec-titles">
+      <div class="sec-tag">Üçüncü Mesele</div>
+      <div class="sec-title">Haberî Sıfatlar: Yed · İstivâ · Nüzûl</div>
+      <div class="sec-desc">Cehmiyye ve Eş'ariyye bu sıfatları ya te'vil eder ya reddeder. Selef ise keyfiyetsiz ve teşbihsiz ispat etmiş; te'vili açıkça bid'at saymıştır.</div>
+    </div>
+  </div>
+
+  <!-- YED -->
+  <div style="margin-bottom:32px">
+    <div style="font-family:'Cinzel',serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold3); margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid rgba(201,168,76,0.1);">A — Yed (El) Sıfatı</div>
+
+    <div class="verse fade">
+      <div class="verse-ar">لِمَا خَلَقْتُ بِيَدَيَّ</div>
+      <div class="verse-tr">"Ellerimle (yedeyye) yarattığıma…"</div>
+      <div class="verse-ref">Sâd 38:75 — Tesniye (ikili) kullanımı kritik önem taşır</div>
+    </div>
+
+    <div class="compare fade">
+      <div class="box box-cehmi">
+        <div class="box-lbl"><span class="box-icon">✗</span> Râzî / Nesefî Görüşü</div>
+        <div class="box-body">"'Yed' ifadesinden organ anlamak teşbihtir. Bu kelime Arap dilinde güç, kuvvet ve nimet anlamlarına gelir; Allah için de ancak bunlar kastedilir."</div>
+        <div class="box-src">Râzî, Esâsü't-Takdîs s.134 | Nesefî, Akâid Şerhi s.45</div>
+      </div>
+      <div class="box box-selef">
+        <div class="box-lbl"><span class="box-icon">✓</span> Selef'in Tutumu</div>
+        <div class="box-body">"Tesniye (yedeyye = iki elim) iki ayrı hakiki sıfatı zorunlu kılar. 'Kudret' deseydi 'iki kudretim' olurdu — bu bâtıldır. Yed ispat edilir, keyfiyeti meçhuldür."</div>
+        <div class="box-src">İmâm Eş'arî, el-İbâne | İbn Teymiyye, Beyânü't-Telbîs</div>
+      </div>
+    </div>
+
+    <div class="refute fade">
+      <p><strong>Tesniye delili:</strong> "Yedeyye" ikil formudur. Eğer "yed" kudret anlamındaysa <strong>Allah'ın iki kudreti</strong> olması gerekir — bu açıkça saçmadır. Eğer nimet anlamındaysa <strong>Allah Âdem'i iki nimeti ile yarattı</strong> denmesi gerekir — bu da bâtıldır. Bu iki yolun da kapatılması, "yed"in gerçek anlamda iki el olduğunu zorunlu kılar; ancak keyfiyetsiz ve teşbihsiz.</p>
+      <p>Ayrıca: <em>İmâm Eş'arî bizzat el-İbâne'sinde "Ve O'nun iki eli vardır — 'Ellerimle yarattığıma' nassıyla" demiştir.</em> Râzî kendi mezhebinin kurucusuna muhaliftir.</p>
+    </div>
+  </div>
+
+  <!-- İSTİVA -->
+  <div style="margin-bottom:32px">
+    <div style="font-family:'Cinzel',serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold3); margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid rgba(201,168,76,0.1);">B — İstivâ Sıfatı</div>
+
+    <div class="compare fade">
+      <div class="box box-cehmi">
+        <div class="box-lbl"><span class="box-icon">✗</span> Bağdâdî / Eş'ariyye Görüşü</div>
+        <div class="box-body">"İstivâ, Allah'ın Arş'ı kudretiyle kahretmesi ve mülküne boyun eğdirmesidir. Allah mekâna muhtaç değildir, Arş'ta değildir."</div>
+        <div class="box-src">Bağdâdî, el-Fark beyne'l-Fırak s.333</div>
+      </div>
+      <div class="box box-selef">
+        <div class="box-lbl"><span class="box-icon">✓</span> İmâm Mâlik'in Tutumu</div>
+        <div class="box-body"><strong>"İstivâ bilinmektedir (mânası bellidir), keyfiyeti meçhuldür, sormak bid'attir, inanmak ise farzdır."</strong></div>
+        <div class="box-src">İmâm Mâlik'e istivâ sorulduğunda verdiği meşhur cevap</div>
+      </div>
+    </div>
+
+    <div class="refute fade">
+      <p><strong>Bağdâdî'ye reddiye:</strong> Mâlik "mânası bellidir" demiştir. Bilinen mânayı "kahretmek" olarak değiştirmek bu mânayı iptal etmektir.</p>
+      <p>Ayrıca: Allah'ın her şeye kâdir olduğu Kur'ân'da defalarca geçer. O hâlde neden özellikle Arş zikredilsin? <strong>Eğer istivâ "kudretle kahretmek" ise, Allah yerin de göğün de istivâ edeniydi — neden yalnızca Arş'a tahsis edildi?</strong> Bu sorunun cevabı yoktur. İstivânın özellikle Arş'a tahsis edilmesi, O'nun Arş üzerinde olduğuna işaret eder.</p>
+    </div>
+  </div>
+
+  <!-- NÜZUL -->
+  <div style="margin-bottom:32px">
+    <div style="font-family:'Cinzel',serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold3); margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid rgba(201,168,76,0.1);">C — Nüzûl ve Hareket Sıfatı</div>
+
+    <div class="scholars fade">
+
+      <div class="sc">
+        <div class="sc-head">
+          <span class="sc-name">İmâm Ahmed bin Hanbel</span>
+          <span class="sc-death">ö. 241 h.</span>
+        </div>
+        <div class="sc-quote">"Siz (Cehmiyye), Allah'a büyük bir haksızlık ettiniz. Allah'ın konuşmadığını, hareket etmediğini ve bir mekândan başka bir mekâna geçmediğini iddia ederek <strong>O'nu putlara benzettiniz.</strong> Zira putlar ne konuşur, ne hareket eder, ne mekândan mekâna geçer."</div>
+        <div class="sc-src">📚 İbn Teymiyye, Şerhu Hadîsi'n-Nüzûl (445-459)</div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-head">
+          <span class="sc-name">İbn Teymiyye</span>
+          <span class="sc-death">ö. 728 h.</span>
+        </div>
+        <div class="sc-quote">"el-İtyân (gelmek) ve el-Mecî' (varmak) sıfatları Allah için — O'na yakışır bir şekilde — ispat edilmiştir. Âlimlerin bir kısmı el-hareketi (hareketi) de ispat etmiştir; zira bu el-mecî'i ispat etmenin gereğidir."</div>
+        <div class="sc-src">📚 Şerhu Hadîsi'n-Nüzûl (445-459)</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="div"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+<!-- ══════ BÖLÜM IV: RU'YET ══════ -->
+<div class="section fade" id="ruyet">
+  <div class="sec-header">
+    <div class="sec-num">IV</div>
+    <div class="sec-titles">
+      <div class="sec-tag">Dördüncü Mesele</div>
+      <div class="sec-title">Allah'ın Görülmesi — Ru'yetullâh</div>
+    </div>
+  </div>
+
+  <div class="verse fade">
+    <div class="verse-ar">وُجُوهٌ يَوْمَئِذٍ نَّاضِرَةٌ ۝ إِلَىٰ رَبِّهَا نَاظِرَةٌ</div>
+    <div class="verse-tr">"O gün bazı yüzler parıldayacak, Rablerine bakacaklar."</div>
+    <div class="verse-ref">el-Kıyâme 75:22-23</div>
+  </div>
+
+  <div class="compare fade">
+    <div class="box box-cehmi">
+      <div class="box-lbl"><span class="box-icon">✗</span> Cehmiyye Görüşü</div>
+      <div class="box-body">"Allah dünyada da âhirette de görülemez. 'Gözler O'nu idrak edemez' âyeti bunu ispat eder. 'Nâzıra' kelimesi 'beklemek' anlamındadır, 'bakmak' değil."</div>
+    </div>
+    <div class="box box-selef">
+      <div class="box-lbl"><span class="box-icon">✓</span> Selef'in Tutumu</div>
+      <div class="box-body">"'Gözler O'nu idrak edemez' âyeti dünyaya aittir. Âhirette mü'minler Allah'ı görecek — tıpkı dolunayı gördükleri gibi, perdesiz." Müttefekun aleyh hadisiyle sabit.</div>
+    </div>
+  </div>
+
+  <div class="refute fade">
+    <p><strong>"Gözler O'nu idrak edemez" (el-En'âm 6:103) âyetine cevap:</strong></p>
+    <p>Bu âyet dünya hayatına aittir — Allah'ın Mûsâ'ya verdiği cevap bunu açıkça ortaya koyar: <em>"Beni dünyada göremezsin"</em> (A'râf 7:143). Âhiret bu âyetin kapsamı dışındadır.</p>
+    <p>Sahîhayn'daki hadis kesindir: <strong>"Siz Rabbinizi Kıyamet günü göreceksiniz, tıpkı dolunayı gördüğünüz gibi."</strong> Cehmiyye bu hadisi reddederek Rasûlullah'ı yalanlamıştır.</p>
+  </div>
+</div>
+
+<div class="div"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+<!-- ══════ BÖLÜM V: TABLO ══════ -->
+<div class="section fade" id="tablo">
+  <div class="sec-header">
+    <div class="sec-num">V</div>
+    <div class="sec-titles">
+      <div class="sec-tag">Genel Özet</div>
+      <div class="sec-title">Selef vs Cehmiyye — Karşılaştırma Tablosu</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap fade">
+    <table>
+      <thead>
+        <tr>
+          <th class="th-topic">Mesele</th>
+          <th class="th-selef">✓ Ehl-i Sünnet (Selef)</th>
+          <th class="th-cehm">✗ Cehmiyye / Eş'ariyye</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-topic">Allah'ın Mekânı</td>
+          <td class="td-selef">Mekânı vardır — Arş'ının üzerindedir; keyfiyetsiz ve teşbihsiz. "Mekânı olmayan her şey yok demektir."</td>
+          <td class="td-cehm">Allah mekândan münezzehtir. Mekân isnat etmek cisimleşmeyi gerektirir. Allah her yerdedir ya da hiçbir yerde değildir.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">Harf ve Ses</td>
+          <td class="td-selef">Allah Mûsâ'ya sesle konuştu. Bunu inkâr edenin tekfir edilmesi gerekir. Kelâm, harf ve sesle gerçekleşir.</td>
+          <td class="td-cehm">Kelâm-ı nefsîdir; ne ses ne harftir. "Ses alete muhtaçtır, Allah için imkânsızdır." Allah ağaçta kelâm yaratmış da olabilir.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">Yed (El)</td>
+          <td class="td-selef">İki el ispat edilir — tesniye nassıyla kesin. "Ellerimle yarattım" ifadesi harfidir. Keyfiyeti meçhuldür.</td>
+          <td class="td-cehm">Yed = kudret veya nimet anlamındadır. Organ anlamında almak teşbih ve cisimleşmedir.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">İstivâ</td>
+          <td class="td-selef">"Mânası bellidir, keyfiyeti meçhuldür, sormak bid'attir, inanmak farzdır." — İmâm Mâlik. Hakiki mânada ispat edilir.</td>
+          <td class="td-cehm">İstivâ = kudretle kahretmek, hükmetmek. Allah Arş'ta değildir; mekâna muhtaç değildir.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">Nüzûl</td>
+          <td class="td-selef">Keyfiyetsiz ispat edilir. İtyân ve Mecî' sıfatları sabittir. Bazı âlimler hareketi de ispat eder.</td>
+          <td class="td-cehm">Te'vil edilir veya reddedilir. Hareket Allah için imkânsızdır — O'nun mekânı olmadığından nüzûl da yoktur.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">Ru'yetullâh</td>
+          <td class="td-selef">Mü'minler âhirette Allah'ı görecek — Sahîhayn'da kesin. "Tıpkı dolunayı görür gibi."</td>
+          <td class="td-cehm">Allah hiçbir zaman görülemez. "Gözler O'nu idrak edemez" âyeti mutlak anlamdadır.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">Kur'ân</td>
+          <td class="td-selef">Allah'ın kelâmıdır, mahlûk değildir. Bunu inkâr eden kâfirdir. İmâm Ahmed Kur'ân'ın mahlûkluğunu kabul etmemek için işkence gördü.</td>
+          <td class="td-cehm">Kur'ân mahlûktur — Cehmiyye'nin kurucu ve en meşhur iddiası budur.</td>
+        </tr>
+        <tr>
+          <td class="td-topic">Metod</td>
+          <td class="td-selef">Nassları zahiri üzere kabul et. Keyfiyeti meçhul bırak. Te'vil etme. Akıldan önce vahyi al.</td>
+          <td class="td-cehm">Akıl esas alınır. Nasslar akla aykırıysa te'vil edilir ya da reddedilir. Yunan felsefesi metodoloji kaynağıdır.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="div"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+<!-- ══════ BÖLÜM VI: ÖZET ══════ -->
+<div class="section fade" id="ozet">
+  <div class="sec-header">
+    <div class="sec-num">VI</div>
+    <div class="sec-titles">
+      <div class="sec-tag">Sonuç</div>
+      <div class="sec-title">Selef'in Doğru Akidesi</div>
+    </div>
+  </div>
+
+  <div class="aqida fade">
+    <div class="aqida-ttl">Ehl-i Sünnet vel-Cemaat'in Akidesi — Özet</div>
+    <div class="aqida-grid">
+      <div class="aqida-item ok"><span class="aqida-mark">✓</span> Allah'ın mekânı vardır — Arş'ının üzerindedir, keyfiyetsiz ve teşbihsiz</div>
+      <div class="aqida-item ok"><span class="aqida-mark">✓</span> Allah Mûsâ'ya sesle konuştu — harf ve ses keyfiyetsiz ispat edilir</div>
+      <div class="aqida-item ok"><span class="aqida-mark">✓</span> "Yed" (el) hakikaten ispat edilir — tesniye bunu zorunlu kılar</div>
+      <div class="aqida-item ok"><span class="aqida-mark">✓</span> İstivânın mânası bellidir — keyfiyeti meçhuldür, te'vil bid'attir</div>
+      <div class="aqida-item ok"><span class="aqida-mark">✓</span> Mü'minler âhirette Allah'ı görecek — Sahîhayn'da sabit</div>
+      <div class="aqida-item ok"><span class="aqida-mark">✓</span> Kur'ân Allah'ın kelâmıdır, mahlûk değildir</div>
+      <div class="aqida-item no"><span class="aqida-mark">✗</span> "Allah mekândan münezzehtir" — bu Cehmiyye'nin sözüdür</div>
+      <div class="aqida-item no"><span class="aqida-mark">✗</span> "Kelâm ne ses ne harftir" — bunu söyleyen Cehmî'dir</div>
+      <div class="aqida-item no"><span class="aqida-mark">✗</span> "Yed = kudret" te'vili — Selef'in icmâına aykırıdır</div>
+      <div class="aqida-item no"><span class="aqida-mark">✗</span> "İstivâ = kahretmek" te'vili — bildik mânayı iptal eder</div>
+    </div>
+  </div>
+</div>
+
+<!-- SONUÇ -->
+<div class="conclusion fade">
+  <h2>Hâtime</h2>
+  <p>Selef'in büyük imamları — Sahabe, Tâbiîn, İmâm Ahmed, Berbehârî, Âcurrî, İbn Battâ, İmâm Buhârî ve diğerleri — Allah için mekânı, sesi, harfi ve sıfatları açıkça ispat etmiştir.</p>
+  <p>Cehmiyye ise Yunan felsefesinden devşirdiği kıyaslarla bu nassları inkâr etmiş; onlardan etkilenen Eş'ariyye ve Mâtürîdiyye de aynı metodolojik hatayı farklı ölçüde tekrar etmiştir.</p>
+  <p>İmâm Mâlik'in sözü bu meselelerin tamamı için kılavuzdur:</p>
+  <div class="big-quote">"Mânası bellidir, keyfiyeti meçhuldür, sormak bid'attir, inanmak ise farzdır."</div>
+  <div class="big-quote-src">— İmâm Mâlik bin Enes (ö. 179 h.) — İstivâ hakkında</div>
+  <div class="hero-ornament" style="margin-top:28px">⸻  ✦  ⸻</div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <p>وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</p>
+  <p style="margin-top:6px">Selef'in Akidesini Öğren — Delillerle, Keyfiyetsiz, Teşbihsiz</p>
+</footer>
+
+<script>
+// Fade-in observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.fade').forEach((el, i) => {
+  el.style.transitionDelay = `${Math.min(i * 0.04, 0.3)}s`;
+  obs.observe(el);
+});
+
+// Nav scroll function
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = document.querySelector('.nav').offsetHeight + 20;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+// Active nav on scroll
+const sections = ['intro','mekan','ses','sifat','ruyet','tablo','ozet'];
+const btns = document.querySelectorAll('.nav-btn');
+
+window.addEventListener('scroll', () => {
+  const navH = document.querySelector('.nav').offsetHeight;
+  let current = sections[0];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < navH + 80) current = id;
+  });
+  btns.forEach((b, i) => {
+    b.classList.toggle('active', sections[i] === current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
